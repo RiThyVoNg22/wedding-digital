@@ -56,7 +56,7 @@ export const wedding = {
     qr: '/photos/venue-qr.png?v=olive',
   },
   countdownPhoto: '/photos/countdown.jpg',
-  ogImage: '/photos/og.jpg?v=olive-share',
+  ogImage: '/photos/og-share.jpg',
   music: '/audio/theme.mp3',
   floralBg: '/theme/floral-bg.png',
   lineName: '/theme/line-name.png',
