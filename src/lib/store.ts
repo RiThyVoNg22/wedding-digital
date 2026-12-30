@@ -93,6 +93,21 @@ export async function createGuest(name: string): Promise<Guest> {
   return guest;
 }
 
+export async function deleteGuest(id: string): Promise<boolean> {
+  const supabase = getSupabase();
+  if (supabase) {
+    const { data, error } = await supabase.from('guests').delete().eq('id', id).select('id');
+    if (error) throw error;
+    return (data ?? []).length > 0;
+  }
+  const local = await readLocal();
+  const nextGuests = local.guests.filter((guest) => guest.id !== id);
+  if (nextGuests.length === local.guests.length) return false;
+  local.guests = nextGuests;
+  await writeLocal(local);
+  return true;
+}
+
 export async function listGreetings(): Promise<Greeting[]> {
   const supabase = getSupabase();
   if (supabase) {

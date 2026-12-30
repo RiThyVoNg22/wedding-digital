@@ -14,19 +14,20 @@ export function Location() {
             width={1200}
             height={755}
             className="h-auto w-full object-cover"
+            loading="eager"
           />
         </div>
         <p className="mt-5 font-khmer text-sm text-blush-600">សូមស្កេនដើម្បីមើលទីតាំង</p>
-        <div className="mx-auto mt-3 w-44 rounded-2xl bg-white p-3 shadow-sm">
-          <Image src={wedding.venue.qr} alt="Venue map QR code" width={370} height={370} />
+        <div className="mx-auto mt-3 w-44 rounded-2xl bg-[#f7f8f2] p-3 shadow-sm">
+          <Image src={wedding.venue.qr} alt="Venue map QR code" width={370} height={370} loading="eager" />
         </div>
         <p className="mt-4 font-display text-sm tracking-[0.08em] text-blush-700">{wedding.venue.nameEn}</p>
         <a href={wedding.venue.mapUrl} target="_blank" rel="noreferrer" className="mt-2 block">
           <Image
             src="/theme/view-location.png"
             alt="Click to View Location"
-            width={2170}
-            height={725}
+            width={840}
+            height={281}
             className="theme-button"
           />
         </a>

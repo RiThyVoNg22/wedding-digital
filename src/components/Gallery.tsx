@@ -49,7 +49,7 @@ export function Gallery() {
     <section id="gallery" className="px-4 pt-8">
       <h2 className="section-title mb-4 text-center text-xl">វិចិត្រសាល / PHOTO GALLERY</h2>
       <div className="gallery-grid">
-        {TILES.map((tile) => {
+        {TILES.map((tile, order) => {
           const src = wedding.gallery[tile.index];
           const portrait = PORTRAIT.has(tile.index);
           return (
@@ -66,6 +66,7 @@ export function Gallery() {
                   fill
                   sizes={tile.span === 'full' ? '430px' : '215px'}
                   className="object-cover"
+                  loading={order < 5 ? 'eager' : 'lazy'}
                 />
               </span>
             </button>

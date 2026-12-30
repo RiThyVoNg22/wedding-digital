@@ -13,7 +13,7 @@ export function ThemeBackground() {
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
       />
     </div>
   );

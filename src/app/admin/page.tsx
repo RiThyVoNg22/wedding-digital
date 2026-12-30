@@ -59,6 +59,21 @@ export default function AdminPage() {
     await navigator.clipboard.writeText(`${origin}/g/${id}`);
   }
 
+  async function deleteLink(guest: Guest) {
+    if (!window.confirm(`Delete the link for ${guest.name}?`)) return;
+    setError('');
+    const res = await fetch(`/api/admin/guests?id=${encodeURIComponent(guest.id)}`, {
+      method: 'DELETE',
+      headers: { 'x-admin-password': password },
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setError(data.error || 'Could not delete guest');
+      return;
+    }
+    await loadGuests();
+  }
+
   if (!authed) {
     return (
       <main className="mx-auto flex min-h-[100svh] max-w-md items-center px-4">
@@ -109,13 +124,22 @@ export default function AdminPage() {
             <p className="mt-1 break-all text-sm text-blush-600">
               {origin}/g/{guest.id}
             </p>
-            <button
-              type="button"
-              onClick={() => copyLink(guest.id)}
-              className="mt-2 text-sm text-blush-700 underline"
-            >
-              Copy link
-            </button>
+            <div className="mt-2 flex gap-4">
+              <button
+                type="button"
+                onClick={() => copyLink(guest.id)}
+                className="text-sm text-blush-700 underline"
+              >
+                Copy link
+              </button>
+              <button
+                type="button"
+                onClick={() => deleteLink(guest)}
+                className="text-sm text-blush-700 underline"
+              >
+                Delete
+              </button>
+            </div>
           </div>
         ))}
       </div>

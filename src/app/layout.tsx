@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { Cinzel, Cormorant_Garamond, Great_Vibes, Kantumruy_Pro, Playfair_Display } from 'next/font/google';
 import { wedding } from '@/config/wedding';
+import { inviteMetadata } from '@/lib/inviteMetadata';
+import { getSiteUrl } from '@/lib/site';
 import './globals.css';
 
 const khmer = localFont({
@@ -41,13 +43,8 @@ const script = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: `${wedding.titleKm} ${wedding.groom.nameEn} & ${wedding.bride.nameEn}`,
-  description: `${wedding.englishInvite[0]} ${wedding.date.weekdayEn} ${wedding.date.monthEn} ${wedding.date.day} ${wedding.date.year} ${wedding.date.timeEn}`,
-  openGraph: {
-    title: `${wedding.groom.nameEn} & ${wedding.bride.nameEn}`,
-    description: wedding.venue.nameEn,
-    images: [wedding.ogImage],
-  },
+  metadataBase: new URL(getSiteUrl()),
+  ...inviteMetadata(wedding.defaultGuestName),
 };
 
 export default function RootLayout({

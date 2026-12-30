@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createGuest, isAdminPassword, listGuests, usingSupabase } from '@/lib/store';
+import { createGuest, deleteGuest, isAdminPassword, listGuests, usingSupabase } from '@/lib/store';
 
 function unauthorized() {
   return NextResponse.json({ error: 'Invalid admin password' }, { status: 401 });
@@ -36,6 +36,27 @@ export async function POST(request: Request) {
   } catch (error) {
     return NextResponse.json(
       { error: error instanceof Error ? error.message : 'Failed to create guest' },
+      { status: 500 },
+    );
+  }
+}
+
+export async function DELETE(request: Request) {
+  const password = request.headers.get('x-admin-password');
+  if (!isAdminPassword(password)) return unauthorized();
+  try {
+    const id = new URL(request.url).searchParams.get('id')?.trim() ?? '';
+    if (!id) {
+      return NextResponse.json({ error: 'Guest id is required' }, { status: 400 });
+    }
+    const deleted = await deleteGuest(id);
+    if (!deleted) {
+      return NextResponse.json({ error: 'Guest not found' }, { status: 404 });
+    }
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : 'Failed to delete guest' },
       { status: 500 },
     );
   }

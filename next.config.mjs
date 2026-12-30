@@ -1,9 +1,23 @@
+const cacheHeaders = [
+  {
+    key: 'Cache-Control',
+    value: 'public, max-age=604800, stale-while-revalidate=86400',
+  },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    formats: ['image/avif', 'image/webp'],
-    deviceSizes: [360, 390, 640, 768, 1024, 1280, 1440, 1920],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    // Render's free instance is too slow to resize every photo on first view.
+    unoptimized: true,
+  },
+  async headers() {
+    return [
+      { source: '/photos/:path*', headers: cacheHeaders },
+      { source: '/theme/:path*', headers: cacheHeaders },
+      { source: '/video/:path*', headers: cacheHeaders },
+      { source: '/audio/:path*', headers: cacheHeaders },
+    ];
   },
 };
 

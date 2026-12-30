@@ -28,8 +28,15 @@ type Phase = 'cover' | 'opening' | 'invite';
 export function WeddingApp({ guestName }: Props) {
   const [phase, setPhase] = useState<Phase>('cover');
   const [muted, setMuted] = useState(false);
+  const [warmOpening, setWarmOpening] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const finishedRef = useRef(false);
+
+  useEffect(() => {
+    if (phase !== 'cover') return;
+    const id = window.setTimeout(() => setWarmOpening(true), 1500);
+    return () => window.clearTimeout(id);
+  }, [phase]);
 
   useEffect(() => {
     document.title = `${wedding.titleKm} ${guestName}`;
@@ -75,12 +82,17 @@ export function WeddingApp({ guestName }: Props) {
 
   return (
     <>
-      <audio ref={audioRef} src={wedding.music} loop preload="auto" />
+      <audio ref={audioRef} src={wedding.music} loop preload="none" />
       {phase !== 'invite' ? (
         <div className="stage-shell">
           <Envelope guestName={guestName} opening={phase === 'opening'} onOpen={openInvite} />
-          <video src={wedding.videos.open} preload="auto" muted playsInline className="hidden" />
-          <video src={wedding.videos.loop} preload="auto" muted playsInline className="hidden" />
+          <video
+            src={wedding.videos.open}
+            preload={warmOpening || phase === 'opening' ? 'auto' : 'none'}
+            muted
+            playsInline
+            className="hidden"
+          />
           {phase === 'opening' && <OpeningSequence onEnded={finishOpening} />}
         </div>
       ) : (

@@ -68,8 +68,8 @@ export function Greetings({ guestName }: Props) {
             <Image
               src="/theme/send-greeting.png"
               alt="Send Greeting Messages"
-              width={2170}
-              height={725}
+              width={840}
+              height={281}
               className="theme-button"
             />
           </button>

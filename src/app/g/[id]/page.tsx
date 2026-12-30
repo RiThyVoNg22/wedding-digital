@@ -1,5 +1,5 @@
 import { WeddingApp } from '@/components/WeddingApp';
-import { guestInviteTitle } from '@/lib/guest';
+import { inviteMetadata } from '@/lib/inviteMetadata';
 import { resolveGuestName } from '@/lib/resolveGuest';
 
 type Props = {
@@ -11,7 +11,7 @@ export async function generateMetadata({ params, searchParams }: Props) {
   const { id } = await params;
   const { to } = await searchParams;
   const guestName = await resolveGuestName({ id, to });
-  return { title: guestInviteTitle(guestName) };
+  return inviteMetadata(guestName, `/g/${id}`);
 }
 
 export default async function GuestInvitePage({ params, searchParams }: Props) {
