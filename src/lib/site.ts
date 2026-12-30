@@ -3,7 +3,7 @@ export function getSiteUrl(): string {
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.RENDER_EXTERNAL_URL ||
     (process.env.NODE_ENV === 'production'
-      ? 'https://wedding-tl.onrender.com'
+      ? 'https://wedding-rith-liya.onrender.com'
       : 'http://localhost:3000');
 
   return raw.replace(/\/$/, '');
